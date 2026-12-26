@@ -1,0 +1,123 @@
+---
+title: Start building with Celeste
+description: Build with Celeste through the OpenAI-compatible Celeste API, in your own cloud, on your own servers, or on your robots.
+template: splash
+pagefind: false
+---
+
+import ModelCards from "../../components/ModelCards.astro";
+import { Card, CardGrid, LinkCard, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+
+<div class="hl-wrap">
+
+Celeste gives your code the same models that power Kaos and Tyko, through an API that follows OpenAI conventions. It runs where you run it, so there are no per-token charges, no provider quotas, and your data never reaches us.
+
+## Explore Celeste models
+
+If you’re not sure which model to use, start with Celeste Quartz (`celeste-quartz`). Every model speaks the same API, so switching is one line. Release timing is on each card; [request early access](https://www.harmoniclabs.io/early-access?product=api) to build ahead of launch.
+
+<ModelCards />
+
+## Choose where Celeste runs
+
+The API is the same everywhere. What changes is whose hardware it runs on.
+
+<CardGrid>
+  <Card title="In your cloud" icon="seti:docker">
+    Celeste Engine runs the API on one GPU server in your AWS, Google Cloud, or Azure account, licensed per GPU. [Celeste Engine](/engine/overview/)
+  </Card>
+  <Card title="On your robots" icon="rocket">
+    Celeste Embodied runs spatial reasoning, task planning, and safety checks onboard, with no network connection. [Celeste Embodied](/embodied/overview/)
+  </Card>
+</CardGrid>
+
+## Use the SDK you already have
+
+Celeste follows the OpenAI wire format, so the official OpenAI SDKs work as they are. Point them at your Celeste base URL.
+
+<Tabs>
+  <TabItem label="Python">
+```bash
+pip install openai
+```
+
+```python title="hello.py"
+from openai import OpenAI
+
+client = OpenAI(base_url=CELESTE_BASE_URL, api_key=CELESTE_API_KEY)
+
+response = client.responses.create(
+    model="celeste-quartz",
+    input="Hello, Celeste",
+)
+print(response.output_text)
+```
+  </TabItem>
+  <TabItem label="TypeScript">
+```bash
+npm install openai
+```
+
+```ts title="hello.ts"
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: process.env.CELESTE_BASE_URL,
+  apiKey: process.env.CELESTE_API_KEY,
+});
+
+const response = await client.responses.create({
+  model: "celeste-quartz",
+  input: "Hello, Celeste",
+});
+console.log(response.output_text);
+```
+  </TabItem>
+  <TabItem label="curl">
+```bash
+curl "$CELESTE_BASE_URL/responses" \
+  -H "Authorization: Bearer $CELESTE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "celeste-quartz", "input": "Hello, Celeste"}'
+```
+  </TabItem>
+</Tabs>
+
+## Explore features
+
+<CardGrid>
+  <LinkCard title="Tool use" description="Celeste asks to call your functions; your code runs them and returns the result." href="/build/tool-use/" />
+  <LinkCard title="Structured outputs" description="Responses follow the JSON Schema you set, so downstream code never parses malformed output." href="/build/structured-outputs/" />
+  <LinkCard title="Reasoning effort" description="Turn reasoning up for hard problems. Higher effort costs time, not money." href="/build/reasoning-effort/" />
+  <LinkCard title="Knowledge Packs" description="Answer from a customer’s own documents without running a vector database." href="/build/knowledge-packs/" />
+  <LinkCard title="Vision" description="Send documents, charts, tables, and screenshots alongside text." href="/build/vision/" />
+  <LinkCard title="Streaming" description="Stream output as it’s generated, with the same events your SDK already handles." href="/build/streaming/" />
+</CardGrid>
+
+## Get started
+
+<Steps>
+
+1. **Make your first request**
+
+   Point the OpenAI SDK at your Celeste Engine server and send your first request. [Go to the quickstart](/get-started/quickstart/)
+
+2. **Authenticate**
+
+   Learn where your API key comes from and how to keep it out of source control. [Read the authentication guide](/get-started/authentication/)
+
+3. **Choose the right model**
+
+   Compare models by hardware, context, and speed. [See the models overview](/get-started/models/)
+
+4. **Move to production**
+
+   Run the same code against Celeste Engine in your own cloud by changing one URL. [Deploy Celeste Engine](/engine/deploy/)
+
+</Steps>
+
+## What’s new
+
+See the [release notes](/release-notes/) for changes to the API, models, Celeste Engine, and Celeste Embodied.
+
+</div>

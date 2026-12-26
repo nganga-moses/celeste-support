@@ -1,0 +1,40 @@
+---
+title: Choose a model
+description: Compare Celeste models by hardware, context window, and speed, and pick the right model ID.
+sidebar:
+  order: 3
+---
+
+import { MODELS } from "../../../data/models";
+
+Every Celeste model uses the same API, so switching is a one-line change to `model`. Start with `celeste-quartz` unless you have a reason not to.
+
+| Model | Model ID | Context | Download | Memory | Status |
+| --- | --- | --- | --- | --- | --- |
+| Celeste Quartz | `celeste-quartz` | 128K (256K extended) | ~2.8 GB | ~4.5–5.5 GB | Coming January 2027 |
+| Celeste Onyx | `celeste-onyx` | 1M | ~17 GB | 24 GB+ | Coming soon |
+| Celeste Cobalt | `celeste-cobalt` | 1M | ~6.5 GB | ~8–10 GB | Coming soon |
+| Celeste Mica | `celeste-mica` | 128K | ~1 GB | ~1.8 GB | Coming soon |
+
+Call `GET /v1/models` to see which models are installed where you're running.
+
+{MODELS.map((m) => (
+  <section>
+    <h2 id={m.id}>{m.name}</h2>
+    <p><em>{m.tier}.</em> {m.summary}</p>
+    <ul>
+      <li><strong>Model ID:</strong> <code>{m.apiId}</code></li>
+      <li><strong>Runs on:</strong> {m.hardware}</li>
+      <li><strong>Context window:</strong> {m.context}</li>
+      {m.vision && <li><strong>Vision:</strong> {m.vision}</li>}
+    </ul>
+  </section>
+))}
+
+## Model IDs
+
+Always call a model by its full ID, such as `celeste-quartz`. Call `GET /v1/models` to see which models your server has.
+
+## Celeste Embodied
+
+Robots use separate models built for spatial reasoning and safety. See [Celeste Embodied](/embodied/overview/).

@@ -1,0 +1,95 @@
+---
+title: Deploy Celeste Engine
+description: Install the celeste CLI and deploy Engine to Cloud Run, AWS, Google Cloud, Azure, Kubernetes, or Docker.
+sidebar:
+  order: 2
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+
+<Steps>
+
+1. **Turn on Celeste Engine for your account**
+
+   In Kaos or Tyko, open **Settings → Account → Celeste Engine** and choose a plan for the GPUs you'll run. Your plan sets which models you can deploy.
+
+2. **Install the CLI**
+
+   The install command for the `celeste` CLI is provided with your Engine license. The installer checks the download's checksum before putting `celeste` on your `PATH`.
+
+3. **Sign in**
+
+   ```bash
+   celeste login
+   ```
+
+   On a remote machine over SSH, use `celeste login --headless` and finish in your local browser. Run `celeste status` any time to see your plan, GPU seats, and running servers.
+
+4. **Deploy**
+
+   <Tabs>
+     <TabItem label="Cloud Run">
+     The quickest start: one NVIDIA L4 GPU on Google Cloud Run.
+     ```bash
+     celeste deploy cloud-run --project my-gcp-project
+     ```
+     </TabItem>
+     <TabItem label="AWS">
+     ```bash
+     celeste deploy aws --region us-east-1
+     ```
+     </TabItem>
+     <TabItem label="Google Cloud">
+     ```bash
+     celeste deploy gcp --project my-gcp-project --region us-central1
+     ```
+     </TabItem>
+     <TabItem label="Azure">
+     ```bash
+     celeste deploy azure --resource-group rg-celeste --region eastus
+     ```
+     </TabItem>
+     <TabItem label="Kubernetes">
+     ```bash
+     celeste deploy k8s --namespace celeste --model celeste-quartz
+     ```
+     Prefer Helm directly? The chart is published with Engine.
+     </TabItem>
+     <TabItem label="Docker">
+     On any machine with an NVIDIA GPU:
+     ```bash
+     celeste deploy docker
+     ```
+     The API listens on port `8080`.
+     </TabItem>
+   </Tabs>
+
+   `celeste deploy` creates a license key and a client API key, stores both in your cloud's secret manager without printing them, deploys Engine, and sends a test request to confirm it's working.
+
+5. **Call it**
+
+   ```bash
+   celeste engine smoke-test --base-url https://YOUR-ENGINE-URL/v1 --api-key "$CELESTE_API_KEY"
+   ```
+
+   Then point your app at the same URL. See the [Quickstart](/get-started/quickstart/) for SDK examples.
+
+</Steps>
+
+## Common options
+
+| Flag | Description |
+| --- | --- |
+| `--model` | Which model to run, such as `celeste-cobalt` |
+| `--model-version` | Pin a version. See [Updates and version pinning](/engine/updates-and-version-pinning/). |
+| `--role-packs` | Default Role Packs, such as `general,software_and_data` |
+| `--region` | Cloud region |
+| `--dry-run` | Show what would be created without creating it |
+
+## Deploy from CI
+
+For pipelines, create a license key in **Settings → Account → Celeste Engine**, store it as `CELESTE_LICENSE_KEY` in your CI secrets, and run `celeste deploy` as usual. No browser sign-in is needed.
+
+## Hardware
+
+Engine runs on NVIDIA and AMD data-center GPUs. Which GPUs you need depends on the models you deploy and how many requests you serve. [Talk to us](https://www.harmoniclabs.io/enterprise) about sizing.

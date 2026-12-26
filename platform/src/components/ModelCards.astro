@@ -1,0 +1,20 @@
+---
+import { MODELS } from "../data/models";
+---
+
+<div class="hl-grid hl-grid-2 not-content">
+  {
+    MODELS.map((m) => (
+      <a class="hl-tile" href={`/get-started/models/#${m.id}`}>
+        <div class="hl-tile-meta" style="margin-top:0">{m.tier}</div>
+        <div class="hl-tile-title" style="margin-top:0.4rem">{m.name}</div>
+        <div class="hl-tile-body">
+          <code>{m.apiId}</code> · {m.summary}
+        </div>
+        <div class="hl-tile-meta">
+          {m.context} · {m.release}
+        </div>
+      </a>
+    ))
+  }
+</div>

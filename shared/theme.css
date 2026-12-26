@@ -1,0 +1,150 @@
+/* Harmonic Labs theme for Starlight. Both sites are dark-only, matching harmoniclabs.io. */
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --hl-night: #141413;
+  --hl-cream: #faf9f5;
+  --hl-cream-muted: #c2c0b6;
+  --hl-cream-dim: #87867f;
+  --hl-gold: #df9900;
+
+  --sl-font: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sl-color-white: var(--hl-cream);
+  --sl-color-gray-1: #eceae3;
+  --sl-color-gray-2: var(--hl-cream-muted);
+  --sl-color-gray-3: var(--hl-cream-dim);
+  --sl-color-gray-4: #5c5b56;
+  --sl-color-gray-5: #34332f;
+  --sl-color-gray-6: #1d1d1b;
+  --sl-color-gray-7: #181817;
+  --sl-color-black: var(--hl-night);
+
+  --sl-color-accent-low: #3a2a07;
+  --sl-color-accent: var(--hl-gold);
+  --sl-color-accent-high: #f2c46a;
+
+  --sl-color-text: var(--hl-cream-muted);
+  --sl-color-text-accent: var(--sl-color-accent-high);
+  --sl-color-text-invert: var(--hl-night);
+  --sl-color-bg: var(--hl-night);
+  --sl-color-bg-nav: var(--hl-night);
+  --sl-color-bg-sidebar: var(--hl-night);
+  --sl-color-bg-inline-code: rgba(255, 255, 255, 0.07);
+  --sl-color-bg-accent: var(--hl-cream);
+  --sl-color-hairline-light: rgba(255, 255, 255, 0.1);
+  --sl-color-hairline: rgba(255, 255, 255, 0.1);
+  --sl-color-hairline-shade: rgba(255, 255, 255, 0.06);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  font-weight: 450;
+  color: var(--hl-cream);
+  letter-spacing: -0.01em;
+}
+
+.site-title {
+  font-weight: 450;
+  color: var(--hl-cream);
+}
+
+/* Primary buttons follow the main site: cream on night. */
+.sl-link-button.primary,
+.action.primary {
+  background: var(--hl-cream);
+  color: var(--hl-night);
+  border-color: var(--hl-cream);
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--hl-cream);
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 0.2em;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-color: var(--hl-cream);
+}
+
+.card {
+  border-radius: 1rem;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: transparent !important;
+}
+
+/* Shared building blocks for the custom home pages. */
+.hl-wrap {
+  max-width: 1140px;
+  margin-inline: auto;
+}
+.hl-eyebrow {
+  color: var(--hl-cream-dim);
+  font-size: 0.95rem;
+}
+.hl-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+@media (min-width: 50rem) {
+  .hl-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.hl-tile {
+  display: block;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.hl-tile:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.02);
+}
+.hl-tile-title {
+  color: var(--hl-cream);
+  font-size: 1.05rem;
+}
+.hl-tile-body {
+  margin-top: 0.35rem;
+  color: var(--hl-cream-dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.hl-tile-meta {
+  margin-top: 0.75rem;
+  color: var(--hl-cream-dim);
+  font-size: 0.8rem;
+}
+.hl-chip {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: var(--hl-cream-muted) !important;
+  font-size: 0.88rem;
+  text-decoration: none !important;
+}
+.hl-chip:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--hl-cream) !important;
+}
+
+/* No theme picker, so drop the divider Starlight draws after the header links. */
+.social-icons::after {
+  display: none;
+}

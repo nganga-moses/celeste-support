@@ -1,0 +1,48 @@
+---
+/** A large search field on the home page that opens Starlight's search dialog. */
+---
+
+<button type="button" class="hl-search not-content" data-open-search>
+  <span>Search for articles…</span>
+  <kbd>⌘K</kbd>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-open-search]").forEach((button) => {
+    // Starlight closes its dialog on any click outside it, so this click must not reach the window.
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      document.querySelector<HTMLButtonElement>("site-search button[data-open-modal]")?.click();
+    });
+  });
+  if (!/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+    document.querySelectorAll("[data-open-search] kbd").forEach((kbd) => (kbd.textContent = "Ctrl K"));
+  }
+</script>
+
+<style>
+  .hl-search {
+    display: flex;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--hl-cream-dim);
+    font: inherit;
+    font-size: 1rem;
+    cursor: text;
+  }
+  .hl-search:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  kbd {
+    font-family: var(--sl-font-mono);
+    font-size: 0.8rem;
+    color: var(--hl-cream-dim);
+  }
+</style>

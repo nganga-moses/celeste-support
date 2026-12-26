@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+
+const COLLECTIONS = [
+  { dir: "get-started", title: "Get started", body: "Install Celeste, sign in, and finish your first task." },
+  { dir: "kaos", title: "Kaos", body: "Turn folders, email, and team tools into finished spreadsheets, documents, decks, and simulations." },
+  { dir: "tyko", title: "Tyko", body: "Run coding agents across your repository and review every change." },
+  { dir: "companion", title: "Celeste Companion", body: "Let Celeste work in any app, guide you step by step, or take the pointer." },
+  { dir: "models", title: "Models and your computer", body: "Pick the right model for your hardware and keep it up to date." },
+  { dir: "plans-and-billing", title: "Plans and billing", body: "Free trials, subscriptions, invoices, cancellation, and refunds." },
+  { dir: "teams", title: "Teams and admin", body: "Set up your team, invite people, and manage seats and team billing." },
+  { dir: "connectors", title: "Connectors", body: "Connect email, calendars, and team tools, and approve what Celeste sends." },
+  { dir: "privacy", title: "Privacy, data, and learning", body: "What stays on your computer, what Celeste remembers, and deleting your data." },
+  { dir: "troubleshooting", title: "Troubleshooting", body: "Fix sign-in, download, memory, and connection problems." },
+];
+
+const docs = await getCollection("docs");
+const counts = new Map<string, number>();
+for (const entry of docs) {
+  const dir = entry.id.split("/")[0];
+  if (entry.id.includes("/")) counts.set(dir, (counts.get(dir) ?? 0) + 1);
+}
+---
+
+<div class="hl-grid not-content">
+  {
+    COLLECTIONS.map(({ dir, title, body }) => {
+      const count = counts.get(dir) ?? 0;
+      const first = docs
+        .filter((d) => d.id.startsWith(`${dir}/`))
+        .sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99) || a.id.localeCompare(b.id))[0];
+      return (
+        <a class="hl-tile" href={first ? `/${first.id}/` : "#"}>
+          <div class="hl-tile-title">{title}</div>
+          <div class="hl-tile-body">{body}</div>
+          <div class="hl-tile-meta">
+            {count} {count === 1 ? "article" : "articles"}
+          </div>
+        </a>
+      );
+    })
+  }
+</div>

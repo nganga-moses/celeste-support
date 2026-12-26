@@ -1,0 +1,38 @@
+---
+/**
+ * Replaces Starlight's social icons with plain links across the Harmonic Labs sites.
+ * `current` hides the link to the site you're already on.
+ */
+interface Props {
+  current: "support" | "platform";
+}
+
+const { current } = Astro.props;
+
+const links = [
+  { id: "site", label: "harmoniclabs.io", href: "https://www.harmoniclabs.io" },
+  { id: "support", label: "Help Center", href: "https://support.harmoniclabs.io" },
+  { id: "platform", label: "Developer platform", href: "https://platform.harmoniclabs.io" },
+].filter((link) => link.id !== current);
+---
+
+<nav class="hl-site-links" aria-label="Harmonic Labs sites">
+  {links.map((link) => <a href={link.href}>{link.label}</a>)}
+</nav>
+
+<style>
+  .hl-site-links {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    font-size: 0.875rem;
+  }
+  .hl-site-links a {
+    color: var(--hl-cream-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hl-site-links a:hover {
+    color: var(--hl-cream);
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+title: Quickstart
+description: Make your first Celeste API request against your Celeste Engine server.
+sidebar:
+  order: 1
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+
+The Celeste API runs on Celeste Engine, on a GPU server you control. Once it's up, you call it with the OpenAI SDK you already use, and there's no per-token charge.
+
+## Before you start
+
+- A running Celeste Engine server and one of its client keys. See [Deploy Celeste Engine](/engine/deploy/).
+- Python 3.9+ or Node.js 18+.
+
+<Steps>
+
+1. **Set your base URL and key**
+
+   Use your Engine server's address and one of the client keys you set when you deployed it.
+
+   ```bash
+   export CELESTE_BASE_URL="https://celeste.internal.example.com/v1"
+   export CELESTE_API_KEY="sk-celeste-..."
+   ```
+
+2. **Install the OpenAI SDK**
+
+   Celeste follows OpenAI's API conventions, so you use the official SDK.
+
+   <Tabs syncKey="lang">
+     <TabItem label="Python">
+     ```bash
+     pip install openai
+     ```
+     </TabItem>
+     <TabItem label="TypeScript">
+     ```bash
+     npm install openai
+     ```
+     </TabItem>
+   </Tabs>
+
+3. **Send a request**
+
+   <Tabs syncKey="lang">
+     <TabItem label="Python">
+     ```python title="quickstart.py"
+     import os
+     from openai import OpenAI
+
+     client = OpenAI(
+         base_url=os.environ["CELESTE_BASE_URL"],
+         api_key=os.environ["CELESTE_API_KEY"],
+     )
+
+     response = client.responses.create(
+         model="celeste-quartz",
+         input="Write a haiku about running AI on your own hardware.",
+     )
+     print(response.output_text)
+     ```
+     </TabItem>
+     <TabItem label="TypeScript">
+     ```ts title="quickstart.ts"
+     import OpenAI from "openai";
+
+     const client = new OpenAI({
+       baseURL: process.env.CELESTE_BASE_URL,
+       apiKey: process.env.CELESTE_API_KEY,
+     });
+
+     const response = await client.responses.create({
+       model: "celeste-quartz",
+       input: "Write a haiku about running AI on your own hardware.",
+     });
+     console.log(response.output_text);
+     ```
+     </TabItem>
+     <TabItem label="curl">
+     ```bash
+     curl "$CELESTE_BASE_URL/responses" \
+       -H "Authorization: Bearer $CELESTE_API_KEY" \
+       -H "Content-Type: application/json" \
+       -d '{"model": "celeste-quartz", "input": "Write a haiku about running AI on your own hardware."}'
+     ```
+     </TabItem>
+   </Tabs>
+
+</Steps>
+
+## Check that the API is up
+
+```bash
+curl https://celeste.internal.example.com/health
+# {"status":"ok"}
+```
+
+If the connection is refused, check that the server is running with `celeste status`. See [Health and monitoring](/engine/health-and-monitoring/).
+
+## Next steps
+
+- [Authentication](/get-started/authentication/) covers client keys and how to rotate them.
+- [Choose a model](/get-started/models/)
+- [Responses API](/build/responses-api/)
